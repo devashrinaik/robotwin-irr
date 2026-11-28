@@ -1,0 +1,18 @@
+{
+  "ccx": "/ssd_4TB/devashri/mpb/ManiPhysicsBench/runtime/calculix/ccx_2.23",
+  "febio": "/ssd_4TB/devashri/mpb/ManiPhysicsBench/runtime/febio_build/bin/febio4",
+  "reactive_plugin": "/ssd_4TB/devashri/mpb/ManiPhysicsBench/runtime/solver_extensions/reactive.so",
+  "radioss_root": "/ssd_4TB/devashri/mpb/ManiPhysicsBench/runtime/OpenRadioss",
+  "animation_converter": "/ssd_4TB/devashri/mpb/ManiPhysicsBench/runtime/solver_extensions/anim_to_vtk_mass",
+  "threads": 2,
+  "timeout_s": 2700,
+  "library_paths": [
+    "/ssd_4TB/devashri/mpb/ManiPhysicsBench/runtime/febio_build/lib"
+  ],
+  "febio_arguments": [
+    "-noconfig"
+  ],
+  "extra_resources": [
+    "/ssd_4TB/devashri/mpb/envs/fem/lib/libiomp5.so"
+  ]
+}

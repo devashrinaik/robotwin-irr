@@ -1,0 +1,5 @@
+{
+  "external_root": "/ssd_4TB/devashri/mpb/external",
+  "python": {"openpi": "/ssd_4TB/devashri/mpb/envs/openpi/bin/python", "libero": "/ssd_4TB/devashri/mpb/envs/libero/bin/python"},
+  "server_timeout_s": 1800
+}

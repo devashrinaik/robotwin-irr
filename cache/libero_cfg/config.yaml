@@ -1,0 +1,5 @@
+benchmark_root: /ssd_4TB/devashri/mpb/openpi/third_party/libero/libero/libero
+bddl_files: /ssd_4TB/devashri/mpb/openpi/third_party/libero/libero/libero/bddl_files
+init_states: /ssd_4TB/devashri/mpb/openpi/third_party/libero/libero/libero/init_files
+datasets: /ssd_4TB/devashri/mpb/cache/libero_datasets
+assets: /ssd_4TB/devashri/mpb/openpi/third_party/libero/libero/libero/assets

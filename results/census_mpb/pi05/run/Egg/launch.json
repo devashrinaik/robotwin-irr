@@ -1,0 +1,77 @@
+{
+  "model": "libero/pi05",
+  "jobs": [
+    {
+      "command": [
+        "/ssd_4TB/devashri/mpb/envs/libero/bin/python",
+        "-m",
+        "maniphysics.evaluation.libero.openpi.run_libero_openpi",
+        "--port",
+        "7820",
+        "--episodes",
+        "100",
+        "--tasks",
+        "Egg",
+        "--out-dir",
+        "/ssd_4TB/devashri/mpb/results/census_mpb/pi05/run/Egg/rollouts/Egg",
+        "--model-slug",
+        "pi05"
+      ],
+      "cwd": "/ssd_4TB/devashri/mpb/ManiPhysicsBench",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "MANIPHYS_CONTINUOUS_GRIPPER": "1",
+        "MANIPHYS_DISTRACTORS": "0",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "2",
+        "TOKENIZERS_PARALLELISM": "false",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+        "MPB_EXTERNAL_ROOT": "/ssd_4TB/devashri/mpb/external",
+        "MUJOCO_GL": "egl",
+        "PYOPENGL_PLATFORM": "egl",
+        "MUJOCO_EGL_DEVICE_ID": "1",
+        "VK_ICD_FILENAMES": "/etc/vulkan/icd.d/nvidia_icd.json",
+        "PYTHONPATH": "/ssd_4TB/devashri/mpb/ManiPhysicsBench/src:/ssd_4TB/devashri/mpb/external/repos/LIBERO:/ssd_4TB/devashri/mpb/external/repos/openpi/packages/openpi-client/src:/ssd_4TB/devashri/mpb/external/repos/_openpi_client_deps",
+        "MPB_RUNTIME_ROOT": "/ssd_4TB/devashri/mpb/results/census_mpb/pi05/run/Egg/generated/Egg"
+      },
+      "name": "Egg"
+    }
+  ],
+  "server": {
+    "command": [
+      "/ssd_4TB/devashri/mpb/envs/openpi/bin/python",
+      "/ssd_4TB/devashri/mpb/external/repos/openpi/scripts/serve_policy.py",
+      "--port",
+      "7820",
+      "policy:checkpoint",
+      "--policy.config=pi05_libero",
+      "--policy.dir=/ssd_4TB/devashri/mpb/external/checkpoints/openpi/pi05_libero"
+    ],
+    "cwd": "/ssd_4TB/devashri/mpb/ManiPhysicsBench",
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "1",
+      "MANIPHYS_CONTINUOUS_GRIPPER": "1",
+      "MANIPHYS_DISTRACTORS": "0",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "2",
+      "TOKENIZERS_PARALLELISM": "false",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+      "MPB_EXTERNAL_ROOT": "/ssd_4TB/devashri/mpb/external",
+      "MUJOCO_GL": "egl",
+      "PYOPENGL_PLATFORM": "egl",
+      "MUJOCO_EGL_DEVICE_ID": "1",
+      "VK_ICD_FILENAMES": "/etc/vulkan/icd.d/nvidia_icd.json",
+      "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.55",
+      "PYTHONPATH": "/ssd_4TB/devashri/mpb/ManiPhysicsBench/src:/ssd_4TB/devashri/mpb/external/repos/_openpi_stubs"
+    },
+    "ready": {
+      "host": "127.0.0.1",
+      "port": 7820,
+      "timeout_s": 1800
+    }
+  }
+}
