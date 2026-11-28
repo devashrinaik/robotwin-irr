@@ -312,3 +312,42 @@ Change the cap / mass by choosing another block (`CHK` = x 6, 3.0 N, seeds 0-4).
 | tools/t25d/p2_table.py | 3517 | 1fef669452de000c8cf93036a3649673d4e72dc9d019ba785a10fc44dd1bc055 |
 | tools/t25d/score.py | 16485 | d7d124c24aed3bfe2574fb099d1f2dece0012545a026cb02def67cd5a5556ddc |
 | tools/t25d/t25d_runner.py | 28812 | 0d7ae12b70d2045e53de516d03717a757f33e8c186893870a6c21a430e48c26e |
+
+## N27-M2 additions (2026-11-28)
+
+The first push missed our own modules under src/. Found by reading the staged code (AST imports, sys.path
+literals and script paths, followed transitively; nothing imported). Missing and now staged: src/pocg2_run.py,
+src/grasp_fork.py (imported by pocg2_run as `gf`), src/census_run.py, src/pocg2_a3.py, src/pocg2_proxy_table.py.
+All other non-stdlib imports are third-party (numpy, scipy, mujoco, torch, transformers, PIL, tyro, websockets,
+huggingface_hub, openpi, openpi_client, maniphysics, and openpi's own scripts/serve_policy.py).
+
+Third-party repositories, `git status --short`: ManiPhysicsBench (db717ec0b80a), external/repos/LIBERO
+(-> openpi/third_party/libero, f78abd68ee28) and external/repos/openpi (-> /ssd_4TB/devashri/mpb/openpi, 215abfb217db;
+submodules aloha d1dc83afd89d, libero f78abd68ee28): all clean, so no .patch file.
+external/repos/_openpi_stubs and external/repos/_openpi_client_deps: **do not exist on this host** (searched
+/ssd_4TB/devashri, depth 5). They are named on PYTHONPATH in launch.json / tools/n26f/jobenv.sh, but Python skips
+missing PYTHONPATH entries, so nothing of them is used; openpi_client comes from
+external/repos/openpi/packages/openpi-client/src (also on that PYTHONPATH).
+
+### What pocg2_run provides (what the runners take from it)
+
+- `_setup()` (used by every runner, ~40 call sites): imports and returns, in order,
+  `numpy`, `grasp_fork` as `gf` (snapshot / restore at grasp onset: `snapshot`, `restore`, `restore_qpos_qvel_only`,
+  `mj_state`, `onset`), `openpi_client.image_tools`, `maniphysics.bench.libero.tasks.make_maniphys_env`,
+  `make_client`, `build_element`, `DUMMY_ACTION` (from maniphysics.evaluation.libero.openpi.run_libero_openpi) and
+  `maniphysics.evaluation.record.finalize_episode`. Nothing else runs at import (simulator modules load inside `_setup`).
+- `event(msg)`: timestamped line to stdout and to `EV` (= logs/pocg2_events.log).
+- `EV`, `PORT`, `TEMPLATE` (= results/census_mpb/pi05/run/Egg/launch.json) and `port_open()` (127.0.0.1:PORT check).
+- Its own phase1 / forks / driver code (POCG-2) is not called by the later runners.
+
+### Files added by N27-M2
+
+| path | bytes | sha256 |
+|---|---|---|
+| src/census_run.py | 19557 | ba734dc445d3da74a7cadda67789ae742d31e18ed88900d034bb103a491e2f02 |
+| src/grasp_fork.py | 5542 | 06a028127552b3e74c678b546666aad98053b53775260ddf2e5fe1eb45662b49 |
+| src/pocg2_a3.py | 17861 | 7a9dcdc2b9a11180d4cc6bfe253a732e451abc8034d30b38957b54f9649cc54c |
+| src/pocg2_proxy_table.py | 6257 | c6588036363990cd4158f1e8ecff70a69d9749274f408000d29ffae84a4c8a8b |
+| src/pocg2_run.py | 21248 | c813968f60ef9626b3e644fdd497cb111ddbe72c1cb4e2ac39a0d2cfba5f179f |
+| GRIPPER_CHECK.md | 2005 | f3e7ec8f62b7caf3f6af00a9756dd01983387557deb00b1143b6312e128ce588 |
+| CKPT_sha256.txt | 2179 | e4787e689bdc88102dfbc5350fbe8c7544ef34ac34816ee825bea3516caf1dcc |
